@@ -13,11 +13,6 @@ const Navbar = ({ children }) => {
       <div className="wrapper">
         <aside className="sidebar">
           <div className="p-3 text-center border-bottom">
-            <img
-              src={logo}
-              className="img-fluid mb-2"
-              style={{ maxHeight: "100px" }}
-            />
             <h5>Admin</h5>
           </div>
           <nav>

@@ -1,6 +1,30 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "../Component/Navbar";
+
 const Contact = () => {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // ✅ Print user input in console
+    console.log("----- New Contact Message -----");
+    console.log("Name:", form.name);
+    console.log("Email:", form.email);
+    console.log("Message:", form.message);
+    console.log("-----------------------------");
+
+    // ✅ Alert popup for user
+    alert("Thanks for contacting us ❤️");
+
+    // ✅ Reset form after submit
+    setForm({ name: "", email: "", message: "" });
+  };
+
   return (
     <>
       <style>{`
@@ -27,19 +51,13 @@ const Contact = () => {
           animation: kenburns 18s ease-in-out infinite alternate;
         }
         @keyframes kenburns {
-          0% {
-            transform: scale(1) translateY(0px) translateX(0px);
-          }
-          100% {
-            transform: scale(1.08) translateY(-20px) translateX(20px);
-          }
+          0% { transform: scale(1) translateY(0px) translateX(0px); }
+          100% { transform: scale(1.08) translateY(-20px) translateX(20px); }
         }
-        .contact-title,
-        .contact-subtitle {
+        .contact-title, .contact-subtitle {
           position: relative;
           z-index: 1;
         }
-        /* Typewriter effect for heading */
         .typewriter {
           overflow: hidden;
           border-right: .15em solid #6E85B7;
@@ -53,25 +71,18 @@ const Contact = () => {
           to { width: 100% }
         }
         @keyframes blink-caret {
-          from, to { border-color: transparent }
+          0%,100% { border-color: transparent }
           50% { border-color: #6E85B7; }
         }
-        .contact-title {
-          font-size: 2.5rem;
-          color: #6E85B7;
-          margin-bottom: 10px;
-          font-family: serif;
-          animation: fadeInDown 1s;
-        }
         .contact-subtitle {
-          color: #B2C8DF;
+          color: #2a506d;
           font-size: 1.2rem;
           animation: fadeInUp 1.2s;
         }
         .contact-glass-card {
           max-width: 400px;
           margin: -60px auto 40px auto;
-          background: rgba(255,255,255,0.85); /* More solid, no blur */
+          background: rgba(255,255,255,0.85);
           border-radius: 20px;
           box-shadow: 0 8px 32px rgba(110,133,183,0.18);
           padding: 32px 24px;
@@ -79,6 +90,10 @@ const Contact = () => {
           animation: fadeInUp 1.5s;
           position: relative;
           z-index: 2;
+        }
+        @keyframes fadeInUp {
+          0% {opacity:0; transform:translateY(40px);}
+          100% {opacity:1; transform:translateY(0);}
         }
         .contact-glass-card input,
         .contact-glass-card textarea {
@@ -91,42 +106,70 @@ const Contact = () => {
           font-size: 1rem;
           transition: border-color 0.3s, box-shadow 0.3s;
         }
-        /* Smooth focus effect on input */
         .contact-glass-card input:focus,
         .contact-glass-card textarea:focus {
           outline: none;
           border-color: #6E85B7;
-          box-shadow: 0 2px 8px #B2C8DF33;
+          box-shadow: 0 2px 8px #B2C8DF44;
         }
         .contact-glass-card button {
-          background: #B2C8DF;
+          background: #6E85B7;
           color: #fff;
           border: none;
           padding: 12px 32px;
           border-radius: 25px;
           font-weight: bold;
           margin-top: 10px;
-          transition: background 0.3s;
+          cursor: pointer;
+          transition: all 0.3s ease;
         }
         .contact-glass-card button:hover {
-          background: #6E85B7;
+          background: #476d85;
+          transform: scale(1.06) translateY(-2px);
+          box-shadow: 0 6px 18px rgba(110,133,183,0.3);
         }
       `}</style>
+
       <Navbar />
+
       <div className="contact-hero">
         <h1 className="contact-title typewriter">Contact Sport Club</h1>
-        <p className="contact-subtitle">Let your queries float to us like a beautiful scent!</p>
+        <p className="contact-subtitle">Let your queries reach us smoothly!</p>
       </div>
+
       <div className="contact-glass-card">
         <h2>Send us a Message</h2>
-        <form>
-          <input type="text" placeholder="Your Name" required />
-          <input type="email" placeholder="Your Email" required />
-          <textarea placeholder="Your Message" rows="4" required />
+
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="name"
+            placeholder="Your Name"
+            required
+            value={form.name}
+            onChange={handleChange}
+          />
+          <input
+            type="email"
+            name="email"
+            placeholder="Your Email"
+            required
+            value={form.email}
+            onChange={handleChange}
+          />
+          <textarea
+            name="message"
+            placeholder="Your Message"
+            rows="4"
+            required
+            value={form.message}
+            onChange={handleChange}
+          />
           <button type="submit">Send</button>
         </form>
       </div>
     </>
   );
 };
+
 export default Contact;

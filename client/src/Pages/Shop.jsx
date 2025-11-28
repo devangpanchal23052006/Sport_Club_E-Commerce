@@ -3,9 +3,9 @@ import Navbar from "../Component/Navbar";
 import Footer from "../Component/Footer";
 
 const products = [
-  { name: "batmitan", price: 1000, desc: "A fresh and floral perfume.", img: "/p1.jpg", id: 1 },
-  { name: "cricet kit", price: 1200, desc: "Dive into a world of freshness.", img: "/p2.jpg", id: 2 },
-  { name: "basket boll", price: 1500, desc: "A rich, woody scent.", img: "/p3.jpg", id: 3 },
+  { name: "Badminton", price: 1000, desc: "A fresh and floral perfume.", img: "/p1.jpg", id: 1 },
+  { name: "Cricket kit", price: 1200, desc: "Dive into a world of freshness.", img: "/p2.jpg", id: 2 },
+  { name: "Basketball", price: 1500, desc: "A rich, woody scent.", img: "/p3.jpg", id: 3 },
 ];
 
 const Shop = ({ cart, setCart }) => {

@@ -21,7 +21,7 @@ const Footer = () => {
           className="fw-bold mb-3"
           style={{ letterSpacing: "3px", color: "#2a506d" }}
         >
-          Sports Shop
+          Sport-club 🏋️‍♂️
         </h2>
         <p
           className="mb-4"
@@ -77,7 +77,7 @@ const Footer = () => {
         </div>
 
         <p style={{ fontSize: "14px", opacity: "0.7", color: "#2f4f60" }}>
-          © {new Date().getFullYear()} Sport shop | Crafted with passion
+          © {new Date().getFullYear()} Sport club | Crafted with passion
           💙
         </p>
       </div>
